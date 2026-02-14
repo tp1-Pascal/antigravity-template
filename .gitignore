@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Antigravity Task Files
+task.md
+task.md.metadata.json
+task.md.resolved
+task.md.resolved.*
+.gemini/
+
+# AI Artifacts - Intermediate files not for template
+.ai/product-spec.md
+.ai/tech-architecture.md
+.ai/api-contracts/interfaces.md
+.ai/review-log.md
+.ai/context-handover-*.md
+.ai/task-cards/TASK-*.md
+
+# Keep template files
+!.ai/project-brief.md
+!.ai/task-cards/_TEMPLATE.md
+!.antigravity/rules.md
