@@ -1,59 +1,48 @@
-# Antigravity Coding Rules v2.1 (Template)
+# AI Multi-Model Collaboration Scaffold v3.2
 
-> **Build software with a team of specialized AI agents.**
-> **基于 Google Antigravity 环境的多模型协作规范 v2.1**
+> **基于 Google Antigravity 环境的多模型协作脚手架 v3.2**
 
 ## 🌟 核心理念
-我们不依赖单一的"超级模型"，而是模拟一个人类开发团队。我们将复杂任务拆解，由最合适的模型角色分工协作。本规范通过**星级能力标准**和**严格的窗口管理**，在 Antigravity 环境下实现高效、低成本的 AI 开发。
+
+模拟一个完整的人类开发团队，将复杂任务拆解为 **15 阶段**开发流程，
+由 8 个专业角色（A/B/C/D-Dev/D-Senior/E-Plan/E-Exec）分工协作。
 
 ## 🚀 快速开始
 
 ### 方式一：使用 GitHub 模板（推荐）
-点击仓库右上角的 **"Use this template"** 按钮，创建一个新仓库。然后 Clone 到本地：
+
+点击 **"Use this template"** → Clone 到本地 → 修改 OVERVIEW.md 中的项目信息。
+
+### 方式二：手动复制
 
 ```bash
-git clone https://github.com/your-username/your-new-project.git
-cd your-new-project
-bash init-ai-workspace.sh
+# 复制到新项目
+cp -r /path/to/this-repo/* /path/to/new-project/
+# 修改 OVERVIEW.md 和 CLAUDE.md 中的项目信息
 ```
 
-### 方式二：手动初始化
-在任意项目根目录下：
+## 📂 文件清单
 
-```bash
-# 下载初始化脚本
-curl -O https://raw.githubusercontent.com/your-username/Antigravity-Rules/main/init-ai-workspace.sh
-# 运行初始化
-bash init-ai-workspace.sh
-```
+| 文件 | 说明 |
+|------|------|
+| `CLAUDE.md` | AI 协作规则 v3.2（15阶段流程 + 8角色 + 导航表） |
+| `OVERVIEW.md` | 项目状态仪表盘模板 |
+| `.ai/doc-routing.md` | 文档路由规则（各角色输出存放规范） |
+| `.ai/workflow-planner-rules.md` | 工作流调度规则 |
+| `.ai/product/project-brief-template.md` | 项目启动书模板 |
+| `.ai/task-cards/_TEMPLATE.md` | 任务卡模板 |
+| `.ai/model-roster.md` | 模型选型与配额策略 |
+| `.agent/skills/pydantic-validator/` | Pydantic 校验规范 |
+| `.agent/skills/metrics-collector/` | 项目指标自动采集 |
+| `.agent/skills/version-init/` | 新版本一键初始化 |
 
----
+## ✨ v3.2 升级内容（vs v2.1）
 
-## 📂 包含文件
-- **`ai-collaboration-rules.md`**: 核心协作规则（已配置为 `.antigravity/rules.md` 和 `CLAUDE.md`）
-- **`project-brief.md`**: 项目启动书模板
-- **`task-card-template.md`**: 标准开发任务卡模板
-- **`model-roster.md`**: 模型选型与配额策略
-- **`init-ai-workspace.sh`**: 工作区初始化脚本
-
-## ✨ v2.1 新特性
-- **星级模型标准**：不再硬编码模型名称，而是定义 Role A/B/C/D 的星级能力要求。
-- **窗口轮次管理**：明确的角色窗口阈值（如架构师 10 轮重开），防止上下文污染。
-- **用户主导切换**：AI 会主动提示 "已达阈值"，由用户决定是否切换窗口。
-- **精简规则体积**：核心规则压缩至 ~150 行，节省 Token 消耗。
-
-## 🔄 工作流速览
-
-```mermaid
-graph TD
-    User[用户: 填写 Project Brief] -->|输入| A[Role A: 产品经理]
-    A -->|产出 Product Spec| B[Role B: 架构师]
-    B -->|产出 Architecture & Interfaces| C[Role C: 分解师]
-    C -->|产出 Task Cards| D[Role D: 开发者]
-    D -->|产出 Code & Tests| Code[代码库]
-    
-    style A fill:#f9f,stroke:#333
-    style B fill:#bbf,stroke:#333
-    style C fill:#bfb,stroke:#333
-    style D fill:#ff9,stroke:#333
-```
+- **15阶段流程**（原6步线性 → 含版本回顾/全局集成审查/回归测试/部署验证）
+- **8角色体系**（D-Dev/D-Senior/E-Plan/E-Exec 英文缩写）
+- **快速导航表**（各角色只读相关章节，减少上下文污染）
+- **审查协作协议**（review文档异步沟通 + ≤5轮封顶）
+- **Bug修复闭环**（P0/P1/P2分级搁置策略）
+- **文档路由规则**（独立文件管理输出存放规范）
+- **3个Skills**（Pydantic校验/指标采集/新版本初始化）
+- **分批读写默认规则**（获取和写入均≤150行/次）
