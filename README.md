@@ -2,47 +2,82 @@
 
 > **基于 Google Antigravity 环境的多模型协作脚手架 v3.2**
 
-## 🌟 核心理念
-
-模拟一个完整的人类开发团队，将复杂任务拆解为 **15 阶段**开发流程，
-由 8 个专业角色（A/B/C/D-Dev/D-Senior/E-Plan/E-Exec）分工协作。
-
-## 🚀 快速开始
-
-### 方式一：使用 GitHub 模板（推荐）
-
-点击 **"Use this template"** → Clone 到本地 → 修改 OVERVIEW.md 中的项目信息。
-
-### 方式二：手动复制
+## 🚀 一键初始化新项目
 
 ```bash
-# 复制到新项目
-cp -r /path/to/this-repo/* /path/to/new-project/
-# 修改 OVERVIEW.md 和 CLAUDE.md 中的项目信息
+# 克隆脚手架仓库
+git clone https://github.com/tp1-Pascal/antigravity-template.git
+cd antigravity-template
+
+# 一键创建新项目（自动生成完整目录、复制模板、初始化 Git）
+bash start.sh MyProjectName ~/文档/GitHub/MyProjectName
 ```
 
-## 📂 文件清单
+完成后直接打开 Antigravity，告诉 AI：
 
-| 文件 | 说明 |
+```
+请阅读 OVERVIEW.md 和 CLAUDE.md，我们开始阶段1（产品沟通）
+```
+
+## 📂 生成的项目结构
+
+```
+新项目/
+├── CLAUDE.md                       ← AI 协作规则（15阶段流程 + 8角色）
+├── OVERVIEW.md                     ← 项目状态仪表盘（填写项目信息即可）
+├── .ai/
+│   ├── doc-routing.md              ← 文档路由规则（输出存放规范）
+│   ├── workflow-planner-rules.md   ← 工作流调度规则
+│   ├── model-roster.md             ← 模型选型参考
+│   ├── product/                    ← 产品文档（A 产出）
+│   │   └── project-brief-template.md
+│   ├── architecture/api-contracts/ ← 架构文档（B 产出）
+│   ├── task-cards/                 ← 任务卡（C 产出）
+│   │   └── _TEMPLATE.md
+│   ├── reviews/v1/                 ← 审查记录（B 产出）
+│   ├── tests/{plans,results,reports}/  ← 测试文档（E 产出）
+│   └── archive/                    ← 旧版本归档
+├── .agent/
+│   ├── skills/                     ← 3 个内置 Skills
+│   │   ├── pydantic-validator/     ← Pydantic 校验规范
+│   │   ├── metrics-collector/      ← 项目指标自动采集
+│   │   └── version-init/           ← 新版本一键初始化
+│   └── workflows/                  ← 工作流定义（C 产出）
+├── src/                            ← 源码目录
+└── tests/                          ← 测试目录
+```
+
+## 🌟 核心特性
+
+| 特性 | 说明 |
 |------|------|
-| `CLAUDE.md` | AI 协作规则 v3.2（15阶段流程 + 8角色 + 导航表） |
-| `OVERVIEW.md` | 项目状态仪表盘模板 |
-| `.ai/doc-routing.md` | 文档路由规则（各角色输出存放规范） |
-| `.ai/workflow-planner-rules.md` | 工作流调度规则 |
-| `.ai/product/project-brief-template.md` | 项目启动书模板 |
-| `.ai/task-cards/_TEMPLATE.md` | 任务卡模板 |
-| `.ai/model-roster.md` | 模型选型与配额策略 |
-| `.agent/skills/pydantic-validator/` | Pydantic 校验规范 |
-| `.agent/skills/metrics-collector/` | 项目指标自动采集 |
-| `.agent/skills/version-init/` | 新版本一键初始化 |
+| **15阶段流程** | 从版本回顾到部署验证的完整闭环 |
+| **8专业角色** | A/B/C/D-Dev/D-Senior/E-Plan/E-Exec |
+| **快速导航表** | 各角色只读相关章节，减少上下文污染 |
+| **文档路由** | 独立文件管理各角色输出存放路径 |
+| **审查协议** | review文档异步沟通 + ≤5轮封顶 |
+| **Bug修复闭环** | P0/P1/P2 分级搁置策略 |
+| **分批读写** | 所有文件读写 ≤150行/次（默认规则） |
+| **3个Skills** | Pydantic校验 / 指标采集 / 版本初始化 |
 
-## ✨ v3.2 升级内容（vs v2.1）
+## 📋 开发流程概览
 
-- **15阶段流程**（原6步线性 → 含版本回顾/全局集成审查/回归测试/部署验证）
-- **8角色体系**（D-Dev/D-Senior/E-Plan/E-Exec 英文缩写）
-- **快速导航表**（各角色只读相关章节，减少上下文污染）
-- **审查协作协议**（review文档异步沟通 + ≤5轮封顶）
-- **Bug修复闭环**（P0/P1/P2分级搁置策略）
-- **文档路由规则**（独立文件管理输出存放规范）
-- **3个Skills**（Pydantic校验/指标采集/新版本初始化）
-- **分批读写默认规则**（获取和写入均≤150行/次）
+```mermaid
+graph LR
+    S0[阶段0 版本回顾] --> S1[阶段1 产品沟通]
+    S1 --> S2[阶段2 架构设计+Review]
+    S2 --> S3[阶段3 任务分解+Review]
+    S3 --> S5[阶段5 执行工作流]
+    S5 --> S6[阶段6 代码Review]
+    S6 -->|循环| S5
+    S6 -->|完成| S8[阶段8 测试+Bug修复]
+    S8 --> S12[阶段12 部署验证]
+    S12 -.->|下一版本| S0
+```
+
+## 🔄 版本历史
+
+| 版本 | 变更 |
+|------|------|
+| v3.2 | 15阶段流程、8角色英文缩写、导航表、doc-routing、3 skills、start.sh |
+| v2.1 | 星级模型标准、窗口轮次管理、精简规则 |
